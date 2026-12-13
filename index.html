@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Polaris Client für Windows, Linux und macOS herunterladen.">
+  <meta name="theme-color" content="#0d0b1a">
+  <meta property="og:title" content="Polaris Client – Download">
+  <meta property="og:description" content="Der Polaris Client für Kirka.io. Für Windows, Linux und macOS.">
+  <meta property="og:type" content="website">
+  <title>Polaris Client – Download</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#download" aria-label="Polaris Client Startseite">
+        <span class="mark" id="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-copy">
+          <strong id="brand-name">Polaris Client</strong>
+          <small id="brand-tagline">Kirka.io desktop client</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="status" id="live-status"><span class="status-dot" aria-hidden="true"></span><span id="live-label">Live</span></span>
+        <a class="button button-small" href="#download">Download</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Seitennavigation">
+        <nav class="nav">
+          <a class="nav-item is-active" href="#download"><span class="nav-index">01</span>Download</a>
+          <a class="nav-item" href="#changes" id="nav-changes"><span class="nav-index">02</span>Änderungen</a>
+          <a class="nav-item" href="#links" id="nav-links"><span class="nav-index">03</span>Links</a>
+        </nav>
+        <div class="sidebar-meta">
+          <span>Normal Client</span>
+          <span>Windows · Linux · macOS</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="hero" id="download" aria-labelledby="hero-title">
+          <p class="eyebrow" id="site-eyebrow">Polaris Client</p>
+          <h1 id="hero-title">Schneller unterwegs in Kirka.</h1>
+          <p class="hero-copy" id="hero-intro">Ein fokussierter Desktop-Client mit den Werkzeugen, dem Aussehen und den Leistungsoptionen, die an einen Ort gehören.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="primary-download" href="#downloads">Für Windows herunterladen</a>
+            <a class="button" href="#downloads">Alle Downloads</a>
+          </div>
+          <div class="hero-meta">
+            <span>Kostenlos</span>
+            <span>Keine Installation nötig bei portable Builds</span>
+            <span>Windows · Linux · macOS</span>
+          </div>
+        </section>
+
+        <section class="section" id="downloads" aria-labelledby="downloads-title">
+          <div class="section-head">
+            <div>
+              <p class="section-label">Downloads</p>
+              <h2 id="downloads-title">Normal Client herunterladen</h2>
+            </div>
+            <p class="section-note" id="download-note">Lade den Normal Client für dein System herunter. Windows- und Linux-Builds sind verfügbar; die macOS-Builds sind nicht signiert.</p>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card" data-platform="windows">
+              <div class="platform-head"><span class="platform-mark">WIN</span><span class="platform-name">Windows</span></div>
+              <h3>Windows 10 und 11</h3>
+              <p>Installer mit Startmenü-Eintrag oder portable Version ohne Installation.</p>
+              <div class="download-actions">
+                <a class="button button-primary button-full" data-download="windowsSetup" href="#">Installer herunterladen</a>
+                <a class="text-link" data-download="windowsPortable" href="#">Portable Version</a>
+              </div>
+            </article>
+
+            <article class="download-card" data-platform="linux">
+              <div class="platform-head"><span class="platform-mark">LNX</span><span class="platform-name">Linux</span></div>
+              <h3>AppImage und Debian</h3>
+              <p>Portable AppImage für jede Distribution oder Debian-Paket für Ubuntu und Debian.</p>
+              <div class="download-actions">
+                <a class="button button-primary button-full" data-download="linuxAppImage" href="#">AppImage herunterladen</a>
+                <a class="text-link" data-download="linuxDeb" href="#">Debian-Paket</a>
+              </div>
+            </article>
+
+            <article class="download-card" data-platform="macos">
+              <div class="platform-head"><span class="platform-mark">MAC</span><span class="platform-name">macOS</span></div>
+              <h3>Apple Silicon und Intel</h3>
+              <p>Getrennte DMG-Dateien für M-Serie und Intel-Macs. Die Builds sind nicht signiert.</p>
+              <div class="download-actions">
+                <a class="button button-primary button-full" data-download="macArm" href="#">Apple Silicon laden</a>
+                <a class="text-link" data-download="macIntel" href="#">Intel-Version</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="changes" aria-labelledby="changes-title">
+          <div class="section-head">
+            <div>
+              <p class="section-label">Release Notes</p>
+              <h2 id="changes-title">Letzte Änderungen</h2>
+            </div>
+            <p class="section-note">Direkt aus dem veröffentlichten Client-Update. Neue Einträge erscheinen automatisch.</p>
+          </div>
+          <div class="timeline" id="changelog" aria-live="polite">
+            <div class="empty">Die neuesten Änderungen werden geladen.</div>
+          </div>
+        </section>
+
+        <section class="section" id="links" aria-labelledby="links-title">
+          <div class="section-head">
+            <div>
+              <p class="section-label">Community</p>
+              <h2 id="links-title">Weitere Links</h2>
+            </div>
+          </div>
+          <div class="link-grid" id="quick-links">
+            <div class="empty">Keine weiteren Links veröffentlicht.</div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-brand">
+            <span class="mark mark-small" aria-hidden="true">P</span>
+            <div><strong id="footer-name">Polaris Client</strong><p id="footer-note">Polaris Client ist ein unabhängiges Projekt und steht in keiner Verbindung zu Kirka.io.</p></div>
+          </div>
+          <p class="footer-state"><span id="sync-state">Verbindung wird hergestellt</span></p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
