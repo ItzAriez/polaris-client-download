@@ -1,17 +1,18 @@
 # Polaris Client – Download
 
-Öffentliche Download-Website für den Polaris Client. Die Seite lädt Signatur-geprüfte, öffentliche
-Website-Inhalte (Texte, Downloads, Theme und Changelog) vom Update-Dienst. Sie enthält keine
+Öffentliche Download-Website für den Polaris Client. Zusätzlich liegen in `updates/` die signierten
+Client-Updates: Alle Polaris Clients lesen sie direkt aus diesem Repository (GitHub), und der Owner Client
+lädt neue Updates automatisch hier hoch. Sie enthält keine
 Zugangsschlüssel, keine Spielerdaten und keine privaten Funktionen.
 
 ## Dateien
 
 - `index.html` – Seitenstruktur
 - `styles.css` – Darstellung im Stil des Client-Menüs
-- `app.js` – lädt Inhalte, wendet Theme und Downloads an, prüft alle 2 Sekunden auf Änderungen
-- `config.js` – öffentliche Leseadresse des Update-Dienstes
+- `app.js` – Downloads, Theme und Update-Status (liest `updates/v1/bundle`)
+- `config.js` – optionale Adresse eines Live-Dienstes (leer = nicht verwendet)
+- `updates/` – signierte Client-Updates, nicht von Hand ändern
 
-Die Inhalte werden im Owner Client unter **Download Website** bearbeitet und mit **Publish changes**
-veröffentlicht.
+Updates werden im Owner Client erstellt und über **GitHub upload** automatisch in `updates/` veröffentlicht.
 
 Polaris Client ist ein unabhängiges Projekt und steht in keiner Verbindung zu Kirka.io.

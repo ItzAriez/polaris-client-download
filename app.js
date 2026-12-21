@@ -1,7 +1,7 @@
 "use strict";
 
 const API = String(window.__POLARIS_PUBLIC_API__ || "").replace(/\/+$/, "");
-const POLL_MS = 2000;
+const POLL_MS = API ? 2000 : 30000;
 const $ = (id) => document.getElementById(id);
 let etag = "";
 let lastSequence = 0;
@@ -16,12 +16,12 @@ const fallback = {
   footerNote: "Polaris Client ist ein unabhängiges Projekt und steht in keiner Verbindung zu Kirka.io.",
   showChangelog: true,
   downloads: {
-    linuxAppImage: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-2.0.0-linux-x86_64.AppImage",
-    linuxDeb: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-2.0.0-linux-amd64.deb",
-    windowsSetup: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-Setup-2.0.0-win-x64.exe",
-    windowsPortable: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-Portable-2.0.0-win-x64.exe",
-    macArm: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-2.0.0-mac-arm64.dmg",
-    macIntel: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-2.0.0-mac-x64.dmg",
+    linuxAppImage: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-3.1.0-linux-x86_64.AppImage",
+    linuxDeb: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-3.1.0-linux-amd64.deb",
+    windowsSetup: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-Portable-3.1.0-win-x64.exe",
+    windowsPortable: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-Portable-3.1.0-win-x64.exe",
+    macArm: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-3.1.0-mac-arm64.zip",
+    macIntel: "https://github.com/ItzAriez/polaris-client-download/releases/latest/download/PolarisClient-3.1.0-mac-x64.zip",
   },
 };
 
@@ -218,7 +218,21 @@ function apply(payload) {
 async function load() {
   if (stopped) return;
   if (!API) {
-    setLive(false);
+    // No live site service: show the state of the signed client updates in this repository.
+    try {
+      const r = await fetch(`updates/v1/bundle?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const env = await r.json();
+      const bytes = Uint8Array.from(atob(env.payload), (c) => c.charCodeAt(0));
+      const bundle = JSON.parse(new TextDecoder().decode(bytes));
+      if (bundle.theme) applyTheme(bundle.theme);
+      applyWebsite({});
+      lastSequence = Number(bundle.sequence) || 0;
+      document.body.dataset.sequence = String(lastSequence);
+      setLive(true, bundle);
+    } catch {
+      setLive(false);
+    }
     return;
   }
   const controller = new AbortController();
